@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Troll 😈</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#000,#111);
+  font-family:Arial, sans-serif;
+  color:white;
+}
+
+.box{
+  text-align:center;
+}
+
+img{
+  width:220px;
+  margin-bottom:20px;
+  animation: shake 0.8s infinite;
+}
+
+h1{
+  color:#ff4d4d;
+  font-size:40px;
+  text-shadow:0 0 15px red;
+  margin:0;
+}
+
+button{
+  margin-top:20px;
+  padding:10px 20px;
+  border:none;
+  border-radius:10px;
+  background:#3aa7ff;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#5bb6ff;
+}
+
+@keyframes shake{
+  0%{transform:rotate(0deg)}
+  25%{transform:rotate(3deg)}
+  50%{transform:rotate(0deg)}
+  75%{transform:rotate(-3deg)}
+  100%{transform:rotate(0deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Middle_finger.svg">
+
+  <h1 id="text">Đang tải...</h1>
+
+  <button onclick="changeText()">Bấm nữa đi 😏</button>
+
+</div>
+
+<script>
+// Lấy name từ URL
+function getName(){
+  const params = new URLSearchParams(window.location.search);
+  return params.get("name") || "ng cảnh";
+}
+
+const name = getName();
+
+const list = [
+  () => `${name} nhìn cc 😎`,
+  () => `tk ${name} 🤣`,
+  () => `${name} cẩn thận đấy 😏`,
+  () => `đm ${name} 😈`
+];
+
+function changeText(){
+  const i = Math.floor(Math.random() * list.length);
+  document.getElementById("text").innerText = list[i]();
+}
+
+// Hiện câu đầu khi load
+changeText();
+</script>
+
+</body>
+</html>
